@@ -17,4 +17,13 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  server: {
+    proxy: {
+      // /pty 转发到 pty-server(`pnpm pty`),ws:true 让 WebSocket upgrade 也走代理
+      '/pty': {
+        target: 'ws://127.0.0.1:3001',
+        ws: true,
+      },
+    },
+  },
 })
